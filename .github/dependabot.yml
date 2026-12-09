@@ -1,4 +1,4 @@
-# Shared emneslab Dependabot config: weekly, minor+patch grouped into one PR per ecosystem.
+# Shared emneslab Dependabot config: weekly; at most one minor+patch PR and one major PR per ecosystem.
 version: 2
 updates:
   - package-ecosystem: composer
@@ -9,7 +9,14 @@ updates:
     open-pull-requests-limit: 5
     groups:
       composer-minor-patch:
+        patterns: ["*"]
         update-types: [minor, patch]
+      composer-major:
+        patterns: ["*"]
+        update-types: [major]
+      composer-security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: "/"
     schedule:
@@ -18,8 +25,18 @@ updates:
     open-pull-requests-limit: 5
     groups:
       npm-minor-patch:
+        patterns: ["*"]
         update-types: [minor, patch]
+      npm-major:
+        patterns: ["*"]
+        update-types: [major]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
